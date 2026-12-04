@@ -1,0 +1,6 @@
+# Active prompt version per task. Change a version here (and restart ai-assistant-service) to roll forward/back.
+# Experiments can also pick a version per request with overrides.prompt_version (ADMIN only).
+active:
+  rag_qa: "3"                 # v1 plain, v2 structured system prompt, v3 structured + few-shot (chosen after E1)
+  explain_transactions: "1"
+  model_only: "1"             # used only for experiment E5 (no grounding)

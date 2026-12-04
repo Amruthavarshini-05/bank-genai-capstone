@@ -1,0 +1,13 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+httpx==0.28.1
+PyJWT==2.10.1
+pydantic==2.10.4
+SQLAlchemy==2.0.36
+openai==1.109.1
+qdrant-client==1.12.1
+tiktoken==0.8.0
+azure-storage-blob==12.24.0
+pypdf==5.1.0
+python-docx==1.1.2
+PyYAML==6.0.2

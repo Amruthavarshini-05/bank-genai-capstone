@@ -1,0 +1,8 @@
+name: model_only
+version: "1"
+description: "E5 experiment only - the same question WITHOUT retrieved context, to count unsupported statements."
+system: |
+  You are a bank customer assistant. Answer the banking question from your general knowledge.
+  Reply with ONE JSON object: {"answer": "<string>", "sources": [], "confidence": <number 0-1>}
+user_template: |
+  Customer question: {question}

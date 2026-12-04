@@ -1,0 +1,11 @@
+name: rag_qa
+version: "1"
+description: "E1 baseline - plain prompt, no role/scope/refusal rules, no examples."
+system: |
+  You are a helpful assistant. Use the context to answer the question.
+  Respond in JSON with keys "answer", "sources" (list of objects with "document" and "page") and "confidence" (0 to 1).
+user_template: |
+  Context:
+  {context}
+
+  Question: {question}
