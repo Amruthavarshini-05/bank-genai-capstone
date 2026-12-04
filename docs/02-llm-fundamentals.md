@@ -31,7 +31,7 @@ code switches automatically (`AZURE_OPENAI_REASONING_MODEL=auto`).
 
 | Task | reasoning_effort | max_completion_tokens | Why |
 |---|---|---|---|
-| Policy Q&A (RAG) | **low** | 2,500 | The answer is in the retrieved text, so little reasoning is needed. Low effort means lower latency and cost. Confirm with E2 |
+| Policy Q&A (RAG) | **minimal** | 2,500 | The answer is in the retrieved text, so little reasoning is needed. E2: same accuracy, most consistent, 2.3 s, cheapest |
 | Transaction explanation | **low** | 2,500 | Facts come from the tool. The model only needs to pick the tool and describe results |
 
 `max_completion_tokens` covers **reasoning + visible output**. With 500 tokens the model can spend everything on reasoning and return an empty
@@ -43,18 +43,19 @@ because low randomness reduces paraphrase drift and invented details.
 
 ## Cost estimate per 1,000 questions
 Formula (per question): `prompt_tokens × input_price + completion_tokens × output_price + embedding_tokens × embedding_price` (prices per 1M tokens).
+Prices used: gpt-5-mini USD 0.25 / 1M input, 2.00 / 1M output (reasoning tokens are billed as output); text-embedding-3-small 0.02 / 1M.
+Measured from the token logs of the baseline evaluation run (04 Dec 2026, `docs/experiments-log.csv`):
 
-*Worked example with typical values from the token logs (replace with your `/ai/usage/summary` numbers and the current Azure price for your model and region):*
-
-| Item | Tokens / question | Example price (USD / 1M) | Cost / question |
+| Item | Tokens / question (measured) | Price (USD / 1M) | Cost / question |
 |---|---|---|---|
-| Prompt (system + few-shot + 4 chunks × ~600 + question) | ≈ 3,000 | 0.25 | $0.000750 |
-| Completion (≈ 120 visible + ≈ 300 reasoning at effort *low*) | ≈ 420 | 2.00 | $0.000840 |
+| Prompt (system + few-shot + top-4 chunks + question) | 1,379 | 0.25 | $0.000345 |
+| Completion (visible answer + reasoning) | 111 | 2.00 | $0.000222 |
 | Question embedding | ≈ 15 | 0.02 | $0.0000003 |
-| **Total** | | | **≈ $0.0016 → ≈ $1.59 per 1,000 questions** |
+| **Total for a question that reaches the model** | | | **≈ $0.00057 → ≈ $0.57 per 1,000 questions** |
 
-Questions blocked by guardrails or answered "not found" cost **zero chat tokens** (only the embedding for not-found).
-Fill in the measured figures here before submitting: **avg prompt tokens = ___, avg completion = ___, cost / 1,000 questions = $___ (model: ___, price date: ___).**
+- **Blended over the full 18-question set** (blocked, refused and not-found questions cost no chat tokens): $0.007375 / 18 = **≈ $0.41 per 1,000 questions**.
+- **With the final setting `reasoning_effort=minimal`** (E2), completion tokens fall further (57 vs 84 on Q01), to **≈ $0.46 per 1,000 answered questions** (1,379 × 0.25 + 57 × 2.00 per 1M).
+- At *high* reasoning effort the same question cost up to 6.5× more (E2). Reasoning effort is the biggest cost lever for this model.
 
 **How the token logs changed a design decision:** the context chunks are most of the prompt tokens. Halving top-k or chunk size roughly halves cost.
-That is why chunk size and top-k (E3/E4) were chosen by accuracy *per token*, not accuracy alone.
+That is why chunk size and top-k (E3/E4) were chosen by accuracy *per token*, not accuracy alone. The logs also showed that reasoning tokens at *high* effort reached 3,000 per answer, which led to choosing `reasoning_effort=minimal`.

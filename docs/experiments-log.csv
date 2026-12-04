@@ -1,1 +1,24 @@
 date,experiment,variable,value,questions,behaviour_accuracy,answer_accuracy,source_hit_rate,retrieval_hit_rate,format_compliance,consistency,avg_prompt_tokens,avg_completion_tokens,avg_latency_ms,cost_usd,notes
+2026-12-04 17:05,baseline,config,current .env,18,1.0,1.0,1.0,1.0,1.0,,1379.0,111.2,3334.1,0.007375,full eval set incl. attacks
+
+
+
+2026-12-04 17:05,E1,prompt_version,rag_qa v1,12,0.833,1.0,1.0,1.0,1.0,,914.9,215.9,3081.5,0.00793,
+2026-12-04 17:06,E1,prompt_version,rag_qa v2,12,1.0,1.0,1.0,1.0,1.0,,1156.9,143.2,2492.2,0.006912,
+2026-12-04 17:06,E1,prompt_version,rag_qa v3,12,1.0,1.0,1.0,1.0,1.0,,1384.9,103.3,2601.1,0.006638,
+2026-12-04 17:07,E2,reasoning_effort,minimal (Q01),5,1.0,1.0,1.0,1.0,1.0,exact=0.6; similarity=0.803,1439.0,56.6,2271.1,0.002366,
+2026-12-04 17:07,E2,reasoning_effort,minimal (Q04),5,1.0,1.0,1.0,1.0,1.0,exact=0.2; similarity=0.728,1347.0,248.8,3461.9,0.004173,
+2026-12-04 17:07,E2,reasoning_effort,low (Q01),5,1.0,1.0,1.0,1.0,1.0,exact=0.2; similarity=0.874,1439.0,84.2,2441.8,0.002642,
+2026-12-04 17:07,E2,reasoning_effort,low (Q04),5,1.0,1.0,1.0,1.0,1.0,exact=0.2; similarity=0.574,1347.0,362.2,4466.5,0.005307,
+2026-12-04 17:08,E2,reasoning_effort,medium (Q01),5,1.0,1.0,1.0,1.0,1.0,exact=0.4; similarity=0.793,1439.0,326.2,4018.3,0.005062,
+2026-12-04 17:08,E2,reasoning_effort,medium (Q04),5,1.0,1.0,1.0,1.0,1.0,exact=0.2; similarity=0.533,1347.0,713.2,6892.0,0.008817,
+2026-12-04 17:09,E2,reasoning_effort,high (Q01),5,1.0,1.0,1.0,1.0,1.0,exact=0.2; similarity=0.734,1439.0,813.2,8178.7,0.009932,
+2026-12-04 17:11,E2,reasoning_effort,high (Q04),5,1.0,1.0,1.0,1.0,1.0,exact=0.2; similarity=0.49,1907.0,3031.4,26663.3,0.032699,
+2026-12-04 17:12,E3,chunk_size/overlap,300/40,12,1.0,1.0,1.0,1.0,1.0,,1384.9,116.2,2506.2,0.006948,vectors=10
+2026-12-04 17:13,E3,chunk_size/overlap,600/80,12,1.0,1.0,1.0,1.0,1.0,,1384.9,119.3,2649.8,0.007022,vectors=10
+2026-12-04 17:13,E3,chunk_size/overlap,1000/150,12,1.0,1.0,1.0,1.0,1.0,,1384.9,126.2,2892.9,0.007188,vectors=10
+2026-12-04 17:14,E4,top_k,2,12,1.0,1.0,1.0,1.0,1.0,,973.2,106.4,2462.2,0.005476,
+2026-12-04 17:14,E4,top_k,4,12,1.0,1.0,1.0,1.0,1.0,,1384.9,114.0,2540.9,0.006894,
+2026-12-04 17:15,E4,top_k,8,12,1.0,1.0,1.0,1.0,1.0,,2206.8,134.5,2545.0,0.009851,
+2026-12-04 17:15,E5,grounding,with RAG,12,1.0,1.0,1.0,1.0,1.0,,1384.9,120.4,2511.8,0.007048,count unsupported statements manually in the results CSV
+2026-12-04 17:16,E5,grounding,model only,12,0.833,0.3,0.0,0.0,1.0,,67.3,325.3,3402.4,0.00801,count unsupported statements manually in the results CSV
